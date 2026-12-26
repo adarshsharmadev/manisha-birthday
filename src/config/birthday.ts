@@ -141,6 +141,13 @@ const photographs: MemoryPhoto[] = [
     date: "Always & Forever",
     description: "Happy Birthday, my dearest Manisha!",
   },
+  {
+    id: "photo-14",
+    src: "/images/memories/photo-14.jpg",
+    caption: "Where our story shines brightest 💫",
+    date: "Together",
+    description: "In every crowd, my eyes always find you first, Manisha ❤️",
+  },
 ];
 
 export const birthdayConfig: BirthdayConfig = {
