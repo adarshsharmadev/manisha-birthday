@@ -2,18 +2,33 @@ import type { Metadata, Viewport } from "next";
 import { birthdayConfig } from "@/config/birthday";
 import "./globals.css";
 
+const siteTitle = `A Little Birthday Wonderland for ${birthdayConfig.girlfriendName} 🎀✨`;
+const siteDescription = `Happy Birthday, ${birthdayConfig.girlfriendName}! Tap to open your dreamy pastel-pink surprise filled with wishes, our favourite memories, a love letter, and a hidden gift made just for you. 💖🎂`;
+
 export const metadata: Metadata = {
-  title: `Happy Birthday, ${birthdayConfig.girlfriendName}! 🎀`,
-  description: `A magical pastel-pink birthday wonderland made with love for ${birthdayConfig.girlfriendName}.`,
+  metadataBase: new URL("https://manisha-birthday-ia3p.vercel.app"),
+  title: siteTitle,
+  description: siteDescription,
   openGraph: {
-    title: `Happy Birthday, ${birthdayConfig.girlfriendName}! 🎀`,
-    description: `Open your magical birthday surprise, ${birthdayConfig.girlfriendName}! ✨💖`,
+    title: siteTitle,
+    description: siteDescription,
+    url: "/",
+    siteName: `Birthday Wonderland for ${birthdayConfig.girlfriendName}`,
     type: "website",
+    images: [
+      {
+        url: "/images/og-birthday.jpg",
+        width: 1200,
+        height: 630,
+        alt: `A dreamy pastel-pink birthday wonderland surprise for ${birthdayConfig.girlfriendName}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `Happy Birthday, ${birthdayConfig.girlfriendName}! 🎀`,
-    description: `A little birthday wonderland made just for ${birthdayConfig.girlfriendName}.`,
+    title: siteTitle,
+    description: siteDescription,
+    images: ["/images/og-birthday.jpg"],
   },
 };
 
