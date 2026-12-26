@@ -15,8 +15,12 @@ test.describe("Birthday Wonderland Full Journey", () => {
       }
     });
 
-    // 1. Homepage loads successfully (Scene 1: Welcome)
+    // 1. Homepage loads successfully with initial audio prompt popup
     await page.goto("/");
+    await expect(page.getByTestId("audio-prompt-modal")).toBeVisible();
+    await page.getByTestId("enable-music-btn").click();
+    await expect(page.getByTestId("audio-prompt-modal")).toBeHidden();
+
     await expect(page.getByTestId("scene-welcome")).toBeVisible();
     await expect(page.getByText("Hey, Beautiful...")).toBeVisible();
     await expect(
@@ -31,13 +35,14 @@ test.describe("Birthday Wonderland Full Journey", () => {
     );
     expect(hasOverflow).toBe(false);
 
-    // 5. Music control works
+    // 5. Music control is active after enabling music and toggles cleanly
     const musicBtn = page.getByTestId("music-control");
     await expect(musicBtn).toBeVisible();
-    await musicBtn.click();
     await expect(musicBtn).toHaveAttribute("aria-pressed", "true");
     await musicBtn.click();
     await expect(musicBtn).toHaveAttribute("aria-pressed", "false");
+    await musicBtn.click();
+    await expect(musicBtn).toHaveAttribute("aria-pressed", "true");
 
     // 2. Welcome button works -> transitions to Scene 2: Envelope
     await page.getByTestId("enter-wonderland-btn").click();

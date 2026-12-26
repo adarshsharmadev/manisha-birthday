@@ -15,6 +15,7 @@ import {
   type ParticleCanvasHandle,
 } from "@/components/effects/ParticleCanvas";
 import { MusicControl } from "@/components/ui/MusicControl";
+import { AudioPromptModal } from "@/components/ui/AudioPromptModal";
 import { BirthdayCountdown } from "@/components/ui/BirthdayCountdown";
 import { SecretMessageModal } from "@/components/ui/SecretMessageModal";
 import { GiftBoxModal } from "@/components/ui/GiftBoxModal";
@@ -35,6 +36,7 @@ export default function BirthdayWonderlandPage() {
   const [partClouds, setPartClouds] = useState(false);
   const [secretOpen, setSecretOpen] = useState(false);
   const [giftOpen, setGiftOpen] = useState(false);
+  const [audioPromptOpen, setAudioPromptOpen] = useState(true);
 
   const [showCountdown, setShowCountdown] = useState(() => {
     if (!birthdayConfig.countdown.enabled) return false;
@@ -177,6 +179,16 @@ export default function BirthdayWonderlandPage() {
           )}
         </AnimatePresence>
       )}
+
+      {/* Initial Audio Permission Popup so music starts immediately on tap */}
+      <AudioPromptModal
+        open={!showCountdown && audioPromptOpen}
+        onEnableMusic={() => {
+          setAudioPromptOpen(false);
+          void music.startMusic();
+        }}
+        onContinueMuted={() => setAudioPromptOpen(false)}
+      />
 
       {/* Secret Message Modal (Feature #3) */}
       <SecretMessageModal
