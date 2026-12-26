@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 :root {
+  --font-quicksand: "Quicksand";
+  --font-playfair: "Playfair Display";
+  --font-dancing: "Dancing Script";
   --baby-pink: #ffe4ef;
   --blush-pink: #ffc1d9;
   --lavender: #e8d7ff;
