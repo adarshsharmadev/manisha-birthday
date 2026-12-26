@@ -154,7 +154,7 @@ export const birthdayConfig: BirthdayConfig = {
   revealPersonalGreeting:
     "Today is all about YOU! You deserve all the happiness in this world.",
 
-  backgroundMusic: "/music/birthday-song.wav",
+  backgroundMusic: "/music/birthday-song.mp3",
 
   photographs,
   photographCaptions: photographs.map((p) => p.caption),
